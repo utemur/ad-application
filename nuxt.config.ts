@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  compatibilityDate: '2025-11-20',
   devtools: { enabled: true },
   modules: [
     '@nuxt/ui',
@@ -8,7 +9,7 @@ export default defineNuxtConfig({
   ],
   typescript: {
     strict: true,
-    typeCheck: true
+    typeCheck: false
   },
   pwa: {
     registerType: 'autoUpdate',

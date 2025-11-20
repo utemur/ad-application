@@ -118,7 +118,7 @@ export const useAds = () => {
   })
 
   return {
-    ads: readonly(ads),
+    ads,
     filters,
     filteredAds,
     categories,

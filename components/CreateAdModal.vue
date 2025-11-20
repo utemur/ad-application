@@ -1,5 +1,5 @@
 <template>
-  <UModal v-model="isOpen" :ui="{ width: 'sm:max-w-2xl' }">
+  <UModal v-if="props.modelValue" v-model="modalOpen" :ui="{ width: 'sm:max-w-2xl' }">
     <UCard>
       <template #header>
         <div class="flex items-center justify-between">
@@ -117,9 +117,14 @@ const props = defineProps<{
 const { generateAdContent, isGenerating } = useAiGeneration()
 const { ads } = useAds()
 
-const isOpen = computed({
-  get: () => props.modelValue,
-  set: (value) => emit('update:modelValue', value)
+const modalOpen = ref(props.modelValue)
+
+watch(() => props.modelValue, (newValue) => {
+  modalOpen.value = newValue
+})
+
+watch(modalOpen, (isOpen) => {
+  emit('update:modelValue', isOpen)
 })
 
 const formData = ref({
@@ -200,7 +205,7 @@ const close = () => {
     priority: 3,
     rating: 4
   }
-  isOpen.value = false
+  modalOpen.value = false
 }
 </script>
 

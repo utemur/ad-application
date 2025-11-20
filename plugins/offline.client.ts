@@ -1,10 +1,11 @@
 export default defineNuxtPlugin(() => {
   if (typeof window === 'undefined') return
 
-  const { $pwa } = useNuxtApp()
+  const nuxtApp = useNuxtApp()
+  const pwa = nuxtApp.$pwa as { installPrompt?: () => void } | undefined
 
-  if ($pwa) {
-    $pwa.installPrompt = () => {
+  if (pwa) {
+    pwa.installPrompt = () => {
       console.log('PWA install prompt available')
     }
   }

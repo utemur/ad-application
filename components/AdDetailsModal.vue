@@ -1,6 +1,6 @@
 <template>
-  <UModal v-model="isOpen" :ui="{ width: 'sm:max-w-2xl' }">
-    <UCard v-if="ad">
+  <UModal v-if="ad" v-model="modalOpen" :ui="{ width: 'sm:max-w-2xl' }">
+    <UCard>
       <template #header>
         <div class="flex items-center justify-between">
           <h3 class="text-xl font-semibold">Детали объявления</h3>
@@ -137,15 +137,7 @@ const emit = defineEmits<{
 }>()
 
 const { saveState, getStateItem } = useOfflineStorage()
-const isOpen = computed({
-  get: () => props.ad !== null,
-  set: (value) => {
-    if (!value) {
-      emit('update:modelValue', null)
-    }
-  }
-})
-
+const modalOpen = ref(false)
 const newComment = ref('')
 const adComments = ref<AdComment[]>([])
 
@@ -158,11 +150,19 @@ const loadComments = () => {
     : (props.ad.comments || [])
 }
 
-watch(() => props.ad, () => {
-  if (props.ad) {
+watch(() => props.ad, (newAd) => {
+  modalOpen.value = newAd !== null
+  if (newAd) {
     loadComments()
   }
 }, { immediate: true })
+
+watch(modalOpen, (isOpen) => {
+  if (!isOpen) {
+    emit('update:modelValue', null)
+  }
+})
+
 
 const close = () => {
   emit('update:modelValue', null)
